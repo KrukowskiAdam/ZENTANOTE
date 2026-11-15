@@ -7,11 +7,15 @@ const SCALE_TYPES: ScaleType[] = [
   'pentatonic_major',
   'blues_minor',
   'blues_major',
+  'lydian',
   'major',
-  'natural_minor',
-  'dorian',
   'mixolydian',
+  'dorian',
+  'natural_minor',
   'phrygian',
+  'locrian',
+  'harmonic_minor',
+  'melodic_minor',
   'bebop_dominant',
 ];
 

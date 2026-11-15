@@ -211,6 +211,10 @@ export type ScaleType =
   | 'dorian'
   | 'mixolydian'
   | 'phrygian'
+  | 'lydian'
+  | 'locrian'
+  | 'harmonic_minor'
+  | 'melodic_minor'
   | 'blues_minor'
   | 'blues_major'
   | 'bebop_dominant';
@@ -224,11 +228,15 @@ export interface ScaleFormula {
 export const SCALE_FORMULAS: Record<ScaleType, ScaleFormula> = {
   pentatonic_minor: { intervals: [0, 3, 5, 7, 10],        degrees: ['1', '♭3', '4', '5', '♭7'],            label: 'Pentatonic Minor' },
   pentatonic_major: { intervals: [0, 2, 4, 7, 9],         degrees: ['1', '2', '3', '5', '6'],              label: 'Pentatonic Major' },
-  major:            { intervals: [0, 2, 4, 5, 7, 9, 11],  degrees: ['1', '2', '3', '4', '5', '6', '7'],    label: 'Major' },
-  natural_minor:    { intervals: [0, 2, 3, 5, 7, 8, 10],  degrees: ['1', '2', '♭3', '4', '5', '♭6', '♭7'], label: 'Natural Minor' },
+  major:            { intervals: [0, 2, 4, 5, 7, 9, 11],  degrees: ['1', '2', '3', '4', '5', '6', '7'],    label: 'Major (Ionian)' },
+  natural_minor:    { intervals: [0, 2, 3, 5, 7, 8, 10],  degrees: ['1', '2', '♭3', '4', '5', '♭6', '♭7'], label: 'Natural Minor (Aeolian)' },
   dorian:           { intervals: [0, 2, 3, 5, 7, 9, 10],  degrees: ['1', '2', '♭3', '4', '5', '6', '♭7'],  label: 'Dorian' },
   mixolydian:       { intervals: [0, 2, 4, 5, 7, 9, 10],  degrees: ['1', '2', '3', '4', '5', '6', '♭7'],   label: 'Mixolydian' },
   phrygian:         { intervals: [0, 1, 3, 5, 7, 8, 10],  degrees: ['1', '♭2', '♭3', '4', '5', '♭6', '♭7'], label: 'Phrygian' },
+  lydian:           { intervals: [0, 2, 4, 6, 7, 9, 11],  degrees: ['1', '2', '3', '♯4', '5', '6', '7'],   label: 'Lydian' },
+  locrian:          { intervals: [0, 1, 3, 5, 6, 8, 10],  degrees: ['1', '♭2', '♭3', '4', '♭5', '♭6', '♭7'], label: 'Locrian' },
+  harmonic_minor:   { intervals: [0, 2, 3, 5, 7, 8, 11],  degrees: ['1', '2', '♭3', '4', '5', '♭6', '7'],  label: 'Harmonic Minor' },
+  melodic_minor:    { intervals: [0, 2, 3, 5, 7, 9, 11],  degrees: ['1', '2', '♭3', '4', '5', '6', '7'],   label: 'Melodic Minor' },
   blues_minor:      { intervals: [0, 3, 5, 6, 7, 10],       degrees: ['1', '♭3', '4', '♭5', '5', '♭7'],          label: 'Blues Minor' },
   blues_major:      { intervals: [0, 2, 3, 4, 7, 9],        degrees: ['1', '2', '♭3', '3', '5', '6'],            label: 'Blues Major' },
   bebop_dominant:   { intervals: [0, 2, 4, 5, 7, 9, 10, 11], degrees: ['1', '2', '3', '4', '5', '6', '♭7', '7'],  label: 'Bebop Dominant' },

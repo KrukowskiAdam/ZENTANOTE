@@ -21,6 +21,7 @@ const DEGREE_COLORS: Record<string, string> = {
   '♭7': '#ed8936',
   '♭9': '#f687b3',
   '♯9': '#f56565',
+  '♯4': '#9f7aea',
   '♯11': '#9f7aea',
   '♭13': '#ed64a6',
   '♭♭7': '#b7791f',
