@@ -206,15 +206,19 @@ export function getChordPositions(root: NoteName, chordType: ChordType, tuning: 
 export type ScaleType =
   | 'pentatonic_minor'
   | 'pentatonic_major'
+  | 'pentatonic_kumoi'
   | 'major'
   | 'natural_minor'
   | 'dorian'
   | 'mixolydian'
   | 'phrygian'
   | 'lydian'
+  | 'lydian_sharp2'
   | 'locrian'
   | 'harmonic_minor'
   | 'melodic_minor'
+  | 'lydian_dominant'
+  | 'augmented'
   | 'blues_minor'
   | 'blues_major'
   | 'bebop_dominant';
@@ -223,23 +227,28 @@ export interface ScaleFormula {
   intervals: number[];
   degrees: string[];
   label: string;
+  usage?: string;
 }
 
 export const SCALE_FORMULAS: Record<ScaleType, ScaleFormula> = {
-  pentatonic_minor: { intervals: [0, 3, 5, 7, 10],        degrees: ['1', '♭3', '4', '5', '♭7'],            label: 'Pentatonic Minor' },
-  pentatonic_major: { intervals: [0, 2, 4, 7, 9],         degrees: ['1', '2', '3', '5', '6'],              label: 'Pentatonic Major' },
-  major:            { intervals: [0, 2, 4, 5, 7, 9, 11],  degrees: ['1', '2', '3', '4', '5', '6', '7'],    label: 'Major (Ionian)' },
-  natural_minor:    { intervals: [0, 2, 3, 5, 7, 8, 10],  degrees: ['1', '2', '♭3', '4', '5', '♭6', '♭7'], label: 'Natural Minor (Aeolian)' },
-  dorian:           { intervals: [0, 2, 3, 5, 7, 9, 10],  degrees: ['1', '2', '♭3', '4', '5', '6', '♭7'],  label: 'Dorian' },
-  mixolydian:       { intervals: [0, 2, 4, 5, 7, 9, 10],  degrees: ['1', '2', '3', '4', '5', '6', '♭7'],   label: 'Mixolydian' },
-  phrygian:         { intervals: [0, 1, 3, 5, 7, 8, 10],  degrees: ['1', '♭2', '♭3', '4', '5', '♭6', '♭7'], label: 'Phrygian' },
-  lydian:           { intervals: [0, 2, 4, 6, 7, 9, 11],  degrees: ['1', '2', '3', '♯4', '5', '6', '7'],   label: 'Lydian' },
-  locrian:          { intervals: [0, 1, 3, 5, 6, 8, 10],  degrees: ['1', '♭2', '♭3', '4', '♭5', '♭6', '♭7'], label: 'Locrian' },
-  harmonic_minor:   { intervals: [0, 2, 3, 5, 7, 8, 11],  degrees: ['1', '2', '♭3', '4', '5', '♭6', '7'],  label: 'Harmonic Minor' },
-  melodic_minor:    { intervals: [0, 2, 3, 5, 7, 9, 11],  degrees: ['1', '2', '♭3', '4', '5', '6', '7'],   label: 'Melodic Minor' },
-  blues_minor:      { intervals: [0, 3, 5, 6, 7, 10],       degrees: ['1', '♭3', '4', '♭5', '5', '♭7'],          label: 'Blues Minor' },
-  blues_major:      { intervals: [0, 2, 3, 4, 7, 9],        degrees: ['1', '2', '♭3', '3', '5', '6'],            label: 'Blues Major' },
-  bebop_dominant:   { intervals: [0, 2, 4, 5, 7, 9, 10, 11], degrees: ['1', '2', '3', '4', '5', '6', '♭7', '7'],  label: 'Bebop Dominant' },
+  pentatonic_minor: { intervals: [0, 3, 5, 7, 10],        degrees: ['1', '♭3', '4', '5', '♭7'],            label: 'Pentatonic Minor', usage: 'Over the i (m7) chord or a whole minor blues; also over V7 for a bluesy edge.' },
+  pentatonic_major: { intervals: [0, 2, 4, 7, 9],         degrees: ['1', '2', '3', '5', '6'],              label: 'Pentatonic Major', usage: 'Over the I (maj7 / 6) chord, or V7 in a major key, for a clean, open sound.' },
+  pentatonic_kumoi: { intervals: [0, 2, 3, 7, 9],         degrees: ['1', '2', '♭3', '5', '6'],             label: 'Pentatonic Kumoi', usage: 'Over the ii (m7) chord, e.g. Dm7 in C: a spacious, modern alternative to Dorian.' },
+  major:            { intervals: [0, 2, 4, 5, 7, 9, 11],  degrees: ['1', '2', '3', '4', '5', '6', '7'],    label: 'Major (Ionian)', usage: 'Over the I (maj7) chord of a major ii–V–I, e.g. Cmaj7 in C.' },
+  natural_minor:    { intervals: [0, 2, 3, 5, 7, 8, 10],  degrees: ['1', '2', '♭3', '4', '5', '♭6', '♭7'], label: 'Natural Minor (Aeolian)', usage: 'Over the vi (m7) chord, e.g. Am7 in C, or the i chord of a minor key.' },
+  dorian:           { intervals: [0, 2, 3, 5, 7, 9, 10],  degrees: ['1', '2', '♭3', '4', '5', '6', '♭7'],  label: 'Dorian', usage: 'Over the ii (m7) chord of a ii–V–I, e.g. Dm7 in C, or a modal minor i chord.' },
+  mixolydian:       { intervals: [0, 2, 4, 5, 7, 9, 10],  degrees: ['1', '2', '3', '4', '5', '6', '♭7'],   label: 'Mixolydian', usage: 'Over the V (dom7) chord of a major ii–V–I, e.g. G7 in C.' },
+  phrygian:         { intervals: [0, 1, 3, 5, 7, 8, 10],  degrees: ['1', '♭2', '♭3', '4', '5', '♭6', '♭7'], label: 'Phrygian', usage: 'Over the iii (m7) chord, e.g. Em7 in C, or a sus♭9 chord for a dark colour.' },
+  lydian:           { intervals: [0, 2, 4, 6, 7, 9, 11],  degrees: ['1', '2', '3', '♯4', '5', '6', '7'],   label: 'Lydian', usage: 'Over the I or IV (maj7) chord for a bright, floating ♯11 colour.' },
+  lydian_sharp2:    { intervals: [0, 3, 4, 6, 7, 9, 11],  degrees: ['1', '♯2', '3', '♯4', '5', '6', '7'],  label: 'Lydian ♯2', usage: 'Over the I (maj7) chord, e.g. Cmaj7 in C: the ♯2 adds a mysterious, cinematic edge to the resolution.' },
+  locrian:          { intervals: [0, 1, 3, 5, 6, 8, 10],  degrees: ['1', '♭2', '♭3', '4', '♭5', '♭6', '♭7'], label: 'Locrian', usage: 'Over the iiø (m7♭5) chord of a minor ii–V–i, e.g. Bm7♭5 in A minor.' },
+  harmonic_minor:   { intervals: [0, 2, 3, 5, 7, 8, 11],  degrees: ['1', '2', '♭3', '4', '5', '♭6', '7'],  label: 'Harmonic Minor', usage: 'Over the i (m-maj7) chord of a minor key; from the i root it also fits V7♭9.' },
+  melodic_minor:    { intervals: [0, 2, 3, 5, 7, 9, 11],  degrees: ['1', '2', '♭3', '4', '5', '6', '7'],   label: 'Melodic Minor', usage: 'Over the i (m6 / m-maj7) chord of a minor key.' },
+  lydian_dominant:  { intervals: [0, 2, 4, 6, 7, 9, 10],  degrees: ['1', '2', '3', '♯4', '5', '6', '♭7'],  label: 'Lydian Dominant', usage: 'Over a dom7♯11 that does not resolve down a fifth: IV7, ♭VII7 or a tritone sub (♭II7).' },
+  augmented:        { intervals: [0, 3, 4, 7, 8, 11],       degrees: ['1', '♭3', '3', '5', '♯5', '7'],           label: 'Augmented', usage: 'Over the V7 chord, e.g. G7 in C, for dreamy, cinematic tension (♯9, ♭13); also over maj7♯5.' },
+  blues_minor:      { intervals: [0, 3, 5, 6, 7, 10],       degrees: ['1', '♭3', '4', '♭5', '5', '♭7'],          label: 'Blues Minor', usage: 'Over minor chords and the dominant chords of a blues (I7, IV7, V7) for a gritty sound.' },
+  blues_major:      { intervals: [0, 2, 3, 4, 7, 9],        degrees: ['1', '2', '♭3', '3', '5', '6'],            label: 'Blues Major', usage: 'Over the I chord or the I7 of a major or country blues.' },
+  bebop_dominant:   { intervals: [0, 2, 4, 5, 7, 9, 10, 11], degrees: ['1', '2', '3', '4', '5', '6', '♭7', '7'],  label: 'Bebop Dominant', usage: 'Over the V (dom7) chord; the passing 7 keeps chord tones on the beats.' },
 };
 
 export function getScalePositions(root: NoteName, scaleType: ScaleType, tuning: number[] = STANDARD_TUNING): ChordPosition[] {

@@ -135,6 +135,139 @@
   padding-bottom: 0.1rem;
 }
 
+.selector__usage {
+  margin: 0.25rem 0 0;
+  max-width: 22rem;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: #999999;
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+}
+
+/* ── Scale guide (modal) ── */
+.selector__guide-btn {
+  padding: 0.2rem 0.6rem;
+  font-size: 0.75rem;
+}
+
+.scale-guide__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.scale-guide {
+  width: min(56rem, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #1a1a1a;
+  border: 1px solid #333333;
+  border-radius: 0.6rem;
+  color: #ffffff;
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  overflow: hidden;
+}
+
+.scale-guide__header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #333333;
+}
+
+.scale-guide__title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.scale-guide__close {
+  border: none;
+  background: transparent;
+  color: #999999;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+}
+
+.scale-guide__close:hover {
+  color: #ffffff;
+}
+
+.scale-guide__list {
+  overflow-y: auto;
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 0.75rem;
+}
+
+.scale-guide__card {
+  padding: 0.75rem 0.85rem;
+  border: 1px solid #2e2e2e;
+  border-radius: 0.5rem;
+  background: #222222;
+  scroll-margin-top: 1rem;
+}
+
+.scale-guide__card--current {
+  border-color: #666666;
+  background: #2a2a2a;
+}
+
+.scale-guide__card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.scale-guide__card-head .selector__btn:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.scale-guide__name {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.scale-guide__degrees {
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+  color: #cccccc;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+
+.scale-guide__facts {
+  margin: 0.55rem 0 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.6rem;
+  row-gap: 0.3rem;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.scale-guide__facts dt {
+  color: #777777;
+  font-weight: 600;
+}
+
+.scale-guide__facts dd {
+  margin: 0;
+  color: #bbbbbb;
+}
+
 /* ── Scale panel ── */
 .selector--scale {
   border-right: none;

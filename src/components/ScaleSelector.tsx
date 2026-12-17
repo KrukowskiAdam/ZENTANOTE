@@ -1,13 +1,17 @@
 import { useGuitarStore } from '../store/useGuitarStore';
 import { SCALE_FORMULAS, type ScaleType } from '../data/musicTheory';
 import { useShallow } from 'zustand/react/shallow';
+import { useState } from 'react';
+import { ScaleGuide } from './ScaleGuide';
 
 const SCALE_TYPES: ScaleType[] = [
   'pentatonic_minor',
   'pentatonic_major',
+  'pentatonic_kumoi',
   'blues_minor',
   'blues_major',
   'lydian',
+  'lydian_sharp2',
   'major',
   'mixolydian',
   'dorian',
@@ -16,6 +20,8 @@ const SCALE_TYPES: ScaleType[] = [
   'locrian',
   'harmonic_minor',
   'melodic_minor',
+  'lydian_dominant',
+  'augmented',
   'bebop_dominant',
 ];
 
@@ -24,6 +30,7 @@ export function ScaleSelector() {
     useShallow((s) => ({ scaleType: s.scaleType, setScaleType: s.setScaleType })),
   );
 
+  const [guideOpen, setGuideOpen] = useState(false);
   const formula = scaleType ? SCALE_FORMULAS[scaleType] : null;
   const degreesStr = formula ? formula.degrees.join(' – ') : '';
 
@@ -31,6 +38,9 @@ export function ScaleSelector() {
     <div id="mode" className="selector selector--scale">
       <div className="selector__header">
         <h2 className="selector__chord-name">Mode</h2>
+        <button className="selector__btn selector__guide-btn" onClick={() => setGuideOpen(true)}>
+          Scale guide
+        </button>
       </div>
       <div className="selector__controls">
         <div className="selector__group">
@@ -49,7 +59,16 @@ export function ScaleSelector() {
           </select>
         </div>
         <span className="selector__formula">{degreesStr}</span>
+        {formula?.usage && <p className="selector__usage">{formula.usage}</p>}
       </div>
+      {guideOpen && (
+        <ScaleGuide
+          scales={SCALE_TYPES}
+          current={scaleType}
+          onSelect={setScaleType}
+          onClose={() => setGuideOpen(false)}
+        />
+      )}
     </div>
   );
 }
