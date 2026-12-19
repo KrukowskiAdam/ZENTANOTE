@@ -3,31 +3,8 @@ import { SCALE_FORMULAS, type ScaleType } from '../data/musicTheory';
 import { useShallow } from 'zustand/react/shallow';
 import { useState } from 'react';
 import { ScaleGuide } from './ScaleGuide';
+import { SCALE_GROUPS } from '../data/scaleGuide';
 
-const SCALE_TYPES: ScaleType[] = [
-  'pentatonic_minor',
-  'pentatonic_major',
-  'pentatonic_kumoi',
-  'blues_minor',
-  'blues_major',
-  'lydian',
-  'lydian_sharp2',
-  'major',
-  'mixolydian',
-  'dorian',
-  'natural_minor',
-  'phrygian',
-  'locrian',
-  'harmonic_minor',
-  'melodic_minor',
-  'lydian_dominant',
-  'altered',
-  'half_whole_diminished',
-  'whole_tone',
-  'phrygian_dominant',
-  'augmented',
-  'bebop_dominant',
-];
 
 export function ScaleSelector() {
   const { scaleType, setScaleType } = useGuitarStore(
@@ -55,10 +32,14 @@ export function ScaleSelector() {
             aria-label="Scale type"
           >
             <option value="">— Scale: None —</option>
-            {SCALE_TYPES.map((st) => (
-              <option key={st} value={st}>
-                {SCALE_FORMULAS[st].label}
-              </option>
+            {SCALE_GROUPS.map((g) => (
+              <optgroup key={g.family} label={`${g.label} (${g.chords})`}>
+                {g.scales.map((st) => (
+                  <option key={st} value={st}>
+                    {SCALE_FORMULAS[st].label}
+                  </option>
+                ))}
+              </optgroup>
             ))}
           </select>
         </div>
@@ -67,7 +48,7 @@ export function ScaleSelector() {
       </div>
       {guideOpen && (
         <ScaleGuide
-          scales={SCALE_TYPES}
+          groups={SCALE_GROUPS}
           current={scaleType}
           onSelect={setScaleType}
           onClose={() => setGuideOpen(false)}

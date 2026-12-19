@@ -11,6 +11,58 @@ export interface ScaleGuideEntry {
   tip: string;
 }
 
+export type ChordFamily = 'minor' | 'major' | 'dominant';
+
+export interface ScaleGroup {
+  family: ChordFamily;
+  /** Column heading. */
+  label: string;
+  /** Which chords in a ii–V–I the group covers. */
+  chords: string;
+  scales: ScaleType[];
+}
+
+/** Scales grouped by the chord they are played over, in ii–V–I order. */
+export const SCALE_GROUPS: ScaleGroup[] = [
+  {
+    family: 'minor',
+    label: 'Minor',
+    chords: 'ii m7 · iii m7 · vi m7 · i · iiø',
+    scales: [
+      'dorian',
+      'pentatonic_kumoi',
+      'pentatonic_minor',
+      'blues_minor',
+      'natural_minor',
+      'phrygian',
+      'locrian',
+      'harmonic_minor',
+      'melodic_minor',
+    ],
+  },
+  {
+    family: 'dominant',
+    label: 'Dominant',
+    chords: 'V7 · tritone sub · blues I7 / IV7',
+    scales: [
+      'mixolydian',
+      'bebop_dominant',
+      'lydian_dominant',
+      'altered',
+      'half_whole_diminished',
+      'whole_tone',
+      'phrygian_dominant',
+      'augmented',
+    ],
+  },
+  {
+    family: 'major',
+    label: 'Major',
+    chords: 'I maj7 · IV maj7',
+    scales: ['major', 'lydian', 'lydian_sharp2', 'pentatonic_major', 'blues_major'],
+  },
+];
+
 export const SCALE_GUIDE: Record<ScaleType, ScaleGuideEntry> = {
   pentatonic_minor: {
     sound: 'Raw, bluesy and instantly familiar. No half steps, so nothing ever sounds "wrong".',
