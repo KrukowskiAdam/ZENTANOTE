@@ -218,6 +218,10 @@ export type ScaleType =
   | 'harmonic_minor'
   | 'melodic_minor'
   | 'lydian_dominant'
+  | 'altered'
+  | 'half_whole_diminished'
+  | 'whole_tone'
+  | 'phrygian_dominant'
   | 'augmented'
   | 'blues_minor'
   | 'blues_major'
@@ -245,6 +249,10 @@ export const SCALE_FORMULAS: Record<ScaleType, ScaleFormula> = {
   harmonic_minor:   { intervals: [0, 2, 3, 5, 7, 8, 11],  degrees: ['1', '2', '♭3', '4', '5', '♭6', '7'],  label: 'Harmonic Minor', usage: 'Over the i (m-maj7) chord of a minor key; from the i root it also fits V7♭9.' },
   melodic_minor:    { intervals: [0, 2, 3, 5, 7, 9, 11],  degrees: ['1', '2', '♭3', '4', '5', '6', '7'],   label: 'Melodic Minor', usage: 'Over the i (m6 / m-maj7) chord of a minor key.' },
   lydian_dominant:  { intervals: [0, 2, 4, 6, 7, 9, 10],  degrees: ['1', '2', '3', '♯4', '5', '6', '♭7'],  label: 'Lydian Dominant', usage: 'Over a dom7♯11 that does not resolve down a fifth: IV7, ♭VII7 or a tritone sub (♭II7).' },
+  altered:          { intervals: [0, 1, 3, 4, 6, 8, 10],  degrees: ['1', '♭9', '♯9', '3', '♯11', '♭13', '♭7'], label: 'Altered (Super Locrian)', usage: 'Over the V7 chord resolving to I, e.g. G7alt in C: maximum tension (♭9, ♯9, ♯11, ♭13). 7th mode of melodic minor: G altered = A♭ melodic minor.' },
+  half_whole_diminished: { intervals: [0, 1, 3, 4, 6, 7, 9, 10], degrees: ['1', '♭9', '♯9', '3', '♯11', '5', '13', '♭7'], label: 'Half-Whole Diminished', usage: 'Over a V7♭9 / 13♭9 chord, e.g. G7♭9 in C: ♭9, ♯9 and ♯11 with a natural 5 and 13.' },
+  whole_tone:       { intervals: [0, 2, 4, 6, 8, 10],     degrees: ['1', '9', '3', '♯11', '♯5', '♭7'],      label: 'Whole Tone', usage: 'Over a V7♯5 / 9♯5 chord, e.g. G7♯5 in C, for a blurred, floating sound.' },
+  phrygian_dominant: { intervals: [0, 1, 4, 5, 7, 8, 10], degrees: ['1', '♭9', '3', '4', '5', '♭13', '♭7'],  label: 'Phrygian Dominant', usage: 'Over the V7♭9 chord of a minor ii–V–i, e.g. E7♭9 in A minor. 5th mode of harmonic minor.' },
   augmented:        { intervals: [0, 3, 4, 7, 8, 11],       degrees: ['1', '♭3', '3', '5', '♯5', '7'],           label: 'Augmented', usage: 'Over the V7 chord, e.g. G7 in C, for dreamy, cinematic tension (♯9, ♭13); also over maj7♯5.' },
   blues_minor:      { intervals: [0, 3, 5, 6, 7, 10],       degrees: ['1', '♭3', '4', '♭5', '5', '♭7'],          label: 'Blues Minor', usage: 'Over minor chords and the dominant chords of a blues (I7, IV7, V7) for a gritty sound.' },
   blues_major:      { intervals: [0, 2, 3, 4, 7, 9],        degrees: ['1', '2', '♭3', '3', '5', '6'],            label: 'Blues Major', usage: 'Over the I chord or the I7 of a major or country blues.' },

@@ -108,6 +108,30 @@ export const SCALE_GUIDE: Record<ScaleType, ScaleGuideEntry> = {
     styles: 'Jazz, fusion, Brazilian music, TV and cartoon themes.',
     tip: 'It is the 4th mode of melodic minor: G Lydian Dominant = D melodic minor.',
   },
+  altered: {
+    sound: 'Maximum tension: every available note is altered (♭9, ♯9, ♯11, ♭13), so it sounds instantly "outside" before resolving.',
+    use: 'The V7 chord resolving to I or i, e.g. G7alt → Cmaj7. Best on a dominant that resolves down a fifth.',
+    styles: 'Bebop, post-bop, modern jazz, fusion.',
+    tip: 'It is the 7th mode of melodic minor: G altered = A♭ melodic minor. Shortcut: D♭ major pentatonic (D♭ E♭ F A♭ B♭) over G7 gives ♭5, ♭13, ♭7, ♭9, ♯9 in one shape. Tritone sub: D♭7 Lydian Dominant has the same notes as G altered.',
+  },
+  half_whole_diminished: {
+    sound: 'Tense but symmetrical and slick: ♭9, ♯9, ♯11 together with a natural 5 and 13.',
+    use: 'A V7♭9 or 13♭9 chord, e.g. G13♭9 resolving to C.',
+    styles: 'Modern jazz, post-bop: the Michael Brecker and Herbie Hancock sound.',
+    tip: 'It repeats every minor 3rd, so G, B♭, D♭ and E half-whole share the same notes: one shape moves up 3 frets.',
+  },
+  whole_tone: {
+    sound: 'Blurred, floating and dreamlike: no half steps, so there is no pull toward a home note.',
+    use: 'A V7♯5 or 9♯5 chord, e.g. G7♯5 resolving to C.',
+    styles: 'Impressionism (Debussy), Thelonious Monk, Wayne Shorter.',
+    tip: 'Only two whole-tone scales exist: G whole tone = A = B = D♭ = E♭ = F. Shift the shape by 2 frets and it is the same scale.',
+  },
+  phrygian_dominant: {
+    sound: 'Dark and exotic, with a Spanish or Middle Eastern flavour from the ♭9 next to the major 3.',
+    use: 'The V7♭9 chord of a minor ii–V–i, e.g. E7♭9 → Am, or G7♭9 → Cm.',
+    styles: 'Minor-key jazz, flamenco, klezmer, Middle Eastern music, metal.',
+    tip: 'It is the 5th mode of harmonic minor: G Phrygian Dominant = C harmonic minor. Also called Mixolydian ♭9 ♭13.',
+  },
   augmented: {
     sound: 'Dreamy, floating and cinematic, with major and minor 3rds side by side.',
     use: 'Over V7, e.g. G7 in C, for ♯9 and ♭13 colour, or over maj7♯5. Over a dom7 the 7 clashes with the ♭7, so treat it as a passing note.',

@@ -21,6 +21,10 @@ const SCALE_TYPES: ScaleType[] = [
   'harmonic_minor',
   'melodic_minor',
   'lydian_dominant',
+  'altered',
+  'half_whole_diminished',
+  'whole_tone',
+  'phrygian_dominant',
   'augmented',
   'bebop_dominant',
 ];

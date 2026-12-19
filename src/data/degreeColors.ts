@@ -28,7 +28,9 @@ export const DEGREE_COLORS: Record<string, string> = {
   '♭9': ROOT_TINT,
   '♭13': FIFTH_TINT,
   '♯9': ROOT_TINT,
+  '♯2': ROOT_TINT,
   '♯4': THIRD_TINT,
+  '♯5': FIFTH_TINT,
   '♯11': THIRD_TINT,
   '♭♭7': SEVENTH,
 };
