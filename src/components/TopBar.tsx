@@ -6,13 +6,9 @@ export function TopBar() {
   return (
     <header className="topbar">
       <span className="topbar__brand">
-        {/* charm:music (MIT) — same glyph as the favicon */}
-        <svg className="topbar__logo" viewBox="0 0 16 16" aria-hidden="true">
-          <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5">
-            <circle cx="4" cy="12" r="2.25" />
-            <circle cx="12" cy="11" r="2.25" />
-            <polyline points="6.25 12 6.25 2.75 14.25 1.75 14.25 11" />
-          </g>
+        {/* czerwona kostka gitarowa — ten sam kształt co favicon */}
+        <svg className="topbar__logo" viewBox="6 4 52 55" aria-hidden="true">
+          <path d="M28.5 56.5C20 47 7 31 8 19 9 9 19 5 32 5s23 4 24 14c1 12-12 28-20.5 37.5q-3.5 4-7 0z" fill="#d0021b" />
         </svg>
         Zentanote
       </span>
